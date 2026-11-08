@@ -1,2 +1,2 @@
 def test_package_imports():
-    import ai_campus_siting  # noqa: F401
+    import grid_to_gpu  # noqa: F401

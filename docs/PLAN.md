@@ -28,7 +28,7 @@
 Northern Virginia (Loudoun/Prince William) · Columbus/New Albany OH · Atlanta GA · Dallas–Fort Worth TX · Abilene TX · Phoenix AZ · Reno NV · Eagle Mountain UT · Council Bluffs/Des Moines IA · Omaha NE · Quincy WA · Hillsboro OR · Chicago suburbs IL · Memphis TN · Cheyenne WY · Ellendale ND · Richland Parish LA · Mount Pleasant WI · western Pennsylvania · New Mexico (Albuquerque area)
 
 ## Repo
-- Name: `ai-campus-siting`
+- Name: `grid-to-gpu`
 - Stack: Python with uv, pandas, numpy, pytest, matplotlib/plotly
 - Deliverables are listed under Weeks 7–8.
 

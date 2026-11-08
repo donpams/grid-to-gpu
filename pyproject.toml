@@ -1,5 +1,5 @@
 [project]
-name = "ai-campus-siting"
+name = "grid-to-gpu"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-ai-campus-siting = "ai_campus_siting:main"
+grid-to-gpu = "grid_to_gpu:main"
 
 [build-system]
 requires = ["uv_build>=0.12.19,<0.13.0"]

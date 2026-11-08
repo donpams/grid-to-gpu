@@ -1,4 +1,4 @@
-# AI Campus Siting
+# Grid to GPU
 
 Where in the US should a hyperscaler build its next AI training campus, and how confident can we be?
 
