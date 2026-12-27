@@ -8,7 +8,7 @@ Timeline, monthly, starting at the decision date
 - the last 31 months before power arrives: build, spending evenly
 - power arrives after the region's estimated wait: buy servers and start running
 - every 5 years: buy servers again, taxed under the rules in force on that date
-- 20 years of operation, however late it starts
+- 20 years of operation, however late it starts. Property tax reductions run out on schedule.
 
 How delay is priced
 - Each running MW is worth what buyers pay for AI capacity on five-year contracts. A late site earns
@@ -34,7 +34,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from grid_to_gpu.costs import REF, check_index, check_params, costs
+from grid_to_gpu.costs import REF, check_index, check_params, costs, property_tax
 from grid_to_gpu.regions import REGIONS
 from grid_to_gpu.scorecard import DATA, THIN_EVIDENCE, factors, load
 
@@ -72,7 +72,9 @@ def cash_flow(cost: pd.Series, site: pd.Series, wait: float, p: dict[str, float]
     for k, m in enumerate(range(start, start + months, life)):
         rate = tax_rate(site, DECISION + pd.DateOffset(months=m), k > 0, policy)
         out[m] += cost["it"] * (1 + rate / 100)
-    out[start:start + months] += cost["yearly"] / 12
+    out[start:start + months] += (cost["yearly"] + site["property_full"]) / 12
+    relief = min(round(12 * site["relief_years"]), months)
+    out[start:start + relief] -= site["property_full"] * site["relief_share"] / 12
     running = np.zeros_like(out)
     running[start:start + months] = p["it_load_mw"]
     return out, running
@@ -135,6 +137,9 @@ def scenarios(c: pd.DataFrame, site: pd.DataFrame, wait: pd.Series, thin: pd.Ser
     no_deal = site.copy()
     deal = no_deal["exemption_status"] == "negotiated"
     no_deal.loc[deal, "equipment_tax_pct_now"] = no_deal.loc[deal, "equipment_tax_pct_lapsed"]
+    no_deal["relief_share"] = no_deal["relief_share"].where(no_deal["relief_basis"] == "statutory", 0.0)
+    granted = site.copy()
+    granted["relief_share"] = granted["relief_share"].where(granted["relief_basis"] != "possible", granted["relief_offered"])
     v, d = "compute_value_musd_per_mw_yr", "discount_rate"
     cases = {
         "base case": (site, wait, p, "as written"),
@@ -144,9 +149,10 @@ def scenarios(c: pd.DataFrame, site: pd.DataFrame, wait: pd.Series, thin: pd.Ser
         f"discount rate {hi[d]:.0%}": (site, wait, {**p, d: hi[d]}, "as written"),
         "states under pressure repeal": (site, wait, p, "repeals pass"),
         "paused programs reopen": (site, wait, p, "pauses lift"),
-        "New Mexico grants no tax deal": (no_deal, wait, p, "as written"),
+        "negotiated deals fall through everywhere": (no_deal, wait, p, "as written"),
+        "Memphis and Dallas also get property deals": (granted, wait, p, "as written"),
         f"thin-data regions wait {typical:.0f} months": (site, slow, p, "as written"),
-        "no deal and longer waits": (no_deal, slow, p, "as written"),
+        "no deals and longer waits": (no_deal, slow, p, "as written"),
     }
     rows = []
     for name, (s, w, q, policy) in cases.items():
@@ -164,9 +170,13 @@ def prepare() -> tuple:
     p = {**cost_p, **check_params(ranges, FINANCE)}
     index = check_index(pd.read_csv(REF / "construction_index.csv"), REGIONS)
     f = factors(t)
-    c = costs(f, t["water"].set_index("region")["needs_waterless_cooling"], index, cost_p)
+    pt = pd.read_csv(REF / "property_tax.csv")
+    prop = property_tax(pt, cost_p)
+    c = costs(f, t["water"].set_index("region")["needs_waterless_cooling"], index, cost_p, prop)
+    offers = pt.set_index("region")[["relief_basis", "relief_share"]].rename(columns={"relief_share": "relief_offered"})
+    site = t["site"].set_index("region").join(prop).join(offers)
     evidence = pd.Series(REGIONS).map(t["wait"].set_index("state")["weight_on_state"])
-    return c, t["site"].set_index("region"), f["time_to_power"], evidence < THIN_EVIDENCE, p, ranges
+    return c, site, f["time_to_power"], evidence < THIN_EVIDENCE, p, ranges
 
 
 def main() -> None:

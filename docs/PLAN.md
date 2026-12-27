@@ -2,7 +2,7 @@
 
 **Question:** Where in the US should a hyperscaler build its next AI training campus, and how confident can we be in that answer?
 
-**Status:** Weeks 1-4 complete (2026-12-27): data loaders, screening scorecard, cost model and 20-year cash flow. Next: Week 5, Monte Carlo.
+**Status:** Weeks 1-5 complete (2026-12-27): data loaders, scorecard, cost model, cash flow and Monte Carlo. Next: Week 6, the recommendation.
 
 ## Ground rules
 - Public data only. No employer content.
@@ -87,3 +87,6 @@ The input data had been seen by then, but no combined score had.
 
 ## Value of speed (resolved 2026-12-27)
 The soft spot above now has a public source: prices paid for AI capacity on five-year contracts, in $M per MW-year. Low 9.7 (Microsoft-IREN, 2025), base 13.3 (OpenAI-Oracle), high 22 (IREN, Nov 2026). A month of delay costs the discounted profit lost, not the full revenue. The discount rate is 8% after inflation, tested at 6% and 10%.
+
+## Property tax (added 2026-12-27)
+Added before the Monte Carlo because it is the largest cost gap between sites. The base case counts a reduction only if state law guarantees it or a data center in that county already has one. Memphis and Dallas therefore pay full tax in the base case.

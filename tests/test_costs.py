@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from grid_to_gpu.costs import CostInputError, check_index, check_params, costs, server_purchases, spread
+from grid_to_gpu.costs import CostInputError, check_index, check_params, costs, property_tax, server_purchases, spread
 from grid_to_gpu.regions import REGIONS
 
 REF = Path(__file__).parents[1] / "data" / "reference"
@@ -23,8 +23,12 @@ F = pd.DataFrame({"power_price": [50.0, 100.0], "server_tax": [0.0, 5.0], "hazar
                  index=["wet", "dry"])
 
 
+PROP = pd.DataFrame({"property_full": [10.0, 20.0], "relief_share": [0.0, 0.5], "relief_years": [0.0, 30.0]},
+                    index=["wet", "dry"])
+
+
 def result():
-    return costs(F, pd.Series({"wet": False, "dry": True}), pd.Series({"wet": 1.0, "dry": 1.2}), P)
+    return costs(F, pd.Series({"wet": False, "dry": True}), pd.Series({"wet": 1.0, "dry": 1.2}), P, PROP)
 
 
 def test_lines_match_hand_arithmetic():
@@ -40,7 +44,7 @@ def test_lines_match_hand_arithmetic():
 
 def test_20_year_total_buys_servers_four_times():
     dry = result().loc["dry"]
-    assert dry["total_20yr"] == pytest.approx(1200 + 60 + 100 + 4 * 2100 + 20 * (dry["power"] + 10))
+    assert dry["total_20yr"] == pytest.approx(1200 + 60 + 100 + 4 * 2100 + 20 * (dry["power"] + 10) + 200)  # half of 20 x 20
 
 
 @pytest.mark.parametrize("life,n", [(5, 4), (3, 7), (7, 3), (20, 1)])
@@ -84,3 +88,33 @@ def test_bad_index_fails(real):
         check_index(ix.iloc[1:], REGIONS)
     with pytest.raises(CostInputError, match="outside"):
         check_index(ix.assign(area_cost_factor=114), REGIONS)
+
+
+def test_property_tax_scales_and_counts_only_proven_relief(real):
+    pt = pd.read_csv(REF / "property_tax.csv")
+    p = check_params(real[0])
+    full = property_tax(pt, p)
+    # Ohio taxes buildings only, so it scales with facility cost: 10.2 x 3 x 11.4/11
+    assert full.loc["Columbus / New Albany", "property_full"] == pytest.approx(10.2 * 3 * 11.4 / 11)
+    assert full.loc["Memphis", "relief_share"] == 0            # offered, but no data center has got it
+    assert full.loc["Albuquerque area", "relief_share"] == 1
+    # the source's own costs must give back the source's own bill
+    same = property_tax(pt, {**p, "facility_musd_per_mw": 11, "it_musd_per_mw": 30, "it_load_mw": 100})
+    assert same["property_full"].to_dict() == pytest.approx(pt.set_index("region")["full_tax_musd_per_100mw"].to_dict())
+
+
+def test_loudoun_server_tax_matches_the_countys_own_rate():
+    """$4.15 per $100 on ~32% of cost for $30M/MW is $39.8M; the rest of the $58.5M is building and plant."""
+    pt = pd.read_csv(REF / "property_tax.csv").set_index("region")
+    servers = 0.0415 * 0.32 * 3000
+    assert 0.6 < servers / pt.loc["Northern Virginia", "full_tax_musd_per_100mw"] < 0.8
+
+
+def test_bad_property_table_fails(real):
+    pt, p = pd.read_csv(REF / "property_tax.csv"), check_params(real[0])
+    with pytest.raises(CostInputError, match="exactly once"):
+        property_tax(pt.iloc[1:], p)
+    with pytest.raises(CostInputError, match="without a source"):
+        property_tax(pt.assign(sources=None), p)
+    with pytest.raises(CostInputError, match="out of range"):
+        property_tax(pt.assign(relief_share=70), p)

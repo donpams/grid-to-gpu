@@ -1,0 +1,21 @@
+region,full_tax_musd_per_100mw,equipment_taxed,relief_basis,relief_share,relief_years,note,sources,checked_on
+Northern Virginia,58.5,yes,none,0,0,Servers taxed at $4.15 per $100 of depreciated value; no reduction for data centers,https://www.dimetrics.ai/datacenter-tax-impact/loudoun-county-va https://www.loudoun.gov/6409/Tax-Revenues-County-Budget,2026-12-27
+Columbus / New Albany,10.2,no,precedent,1.0,15,Building tax only. New Albany gave Meta and Microsoft 100% for 15 years,https://www.dimetrics.ai/datacenter-tax-impact/licking-county-oh,2026-12-27
+Atlanta,20.4,yes,precedent,0.18,10,A state study found a typical deal cut $5.9M of a $33.6M bill,https://www.dimetrics.ai/datacenter-tax-impact/douglas-county-ga,2026-12-27
+Dallas-Fort Worth,36.1,yes,possible,0.51,10,"No local data center deal found. City and county can waive up to 100% for 10 years, but not school tax (about 49% of the bill)",https://www.dimetrics.ai/datacenter-tax-impact/dallas-county-tx,2026-12-27
+Abilene,47.2,yes,precedent,0.43,10,City and county gave Stargate 85% for 10 years; school tax (about 49% of the bill) is not covered,https://www.dimetrics.ai/datacenter-tax-impact/taylor-county-tx https://computelaw.blog/incentives-map/,2026-12-27
+Phoenix,17.4,yes,none,0,0,No program found,https://www.dimetrics.ai/datacenter-tax-impact/maricopa-county-az,2026-12-27
+Reno,10.3,yes,statutory,0.57,20,State law: 75% off equipment for 20 years; buildings not covered,https://www.dimetrics.ai/datacenter-tax-impact/storey-county-nv,2026-12-27
+Eagle Mountain,21.4,yes,none,0,0,No program found on this source; local deals may exist,https://www.dimetrics.ai/datacenter-tax-impact/utah-county-ut,2026-12-27
+Council Bluffs / Des Moines,9.8,no,none,0,0,Building tax only; only small local reductions,https://www.dimetrics.ai/datacenter-tax-impact/pottawattamie-county-ia,2026-12-27
+Omaha,51.9,yes,none,0,0,Equipment exemption closed to new data centers in July 2026,https://www.dimetrics.ai/datacenter-tax-impact/sarpy-county-ne,2026-12-27
+Quincy,21.2,yes,none,0,0,No program found,https://www.dimetrics.ai/datacenter-tax-impact/grant-county-wa,2026-12-27
+Hillsboro,22.4,yes,none,0,0,Enterprise-zone break under a moratorium for new data centers,https://www.dimetrics.ai/datacenter-tax-impact/washington-county-or,2026-12-27
+Chicago suburbs,12.7,no,none,0,0,Building tax only,https://www.dimetrics.ai/datacenter-tax-impact/dupage-county-il,2026-12-27
+Memphis,34.5,yes,possible,0.75,15,"Standard local deal is 75% for up to 15 years, but xAI did not get one and pays full tax",https://www.dimetrics.ai/datacenter-tax-impact/shelby-county-tn https://fourweekmba.com/how-data-centers-get-tax-breaks/ https://computelaw.blog/incentives-map/,2026-12-27
+Cheyenne,15.0,yes,none,0,0,No program found,https://www.dimetrics.ai/datacenter-tax-impact/laramie-county-wy,2026-12-27
+Ellendale,5.6,no,none,0,0,Building tax only; local deals up to 5 years possible,https://www.dimetrics.ai/datacenter-tax-impact/dickey-county-nd,2026-12-27
+Richland Parish,13.6,yes,precedent,0.7,20,Meta pays 20% to 40% of full tax. Length of deal not found; 20 years assumed,https://www.dimetrics.ai/datacenter-tax-impact/richland-parish-la https://datacentercensus.com/incentives,2026-12-27
+Mount Pleasant,10.3,no,precedent,0.16,10,"Building tax only. Microsoft gets part back, capped at $5M a year; 10 years assumed",https://www.dimetrics.ai/datacenter-tax-impact/racine-county-wi,2026-12-27
+Western Pennsylvania,9.5,no,none,0,0,Building tax only; local deals up to 10 years possible,https://www.dimetrics.ai/datacenter-tax-impact/indiana-county-pa,2026-12-27
+Albuquerque area,17.0,yes,precedent,1.0,30,"Meta in Los Lunas: 100% for 30 years through industrial revenue bonds, with token payments",https://www.dimetrics.ai/datacenter-tax-impact/valencia-county-nm,2026-12-27

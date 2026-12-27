@@ -16,7 +16,8 @@ P = {"it_load_mw": 100, "it_life_years": 5, "construction_months": 24, "operatin
 
 def site(**over):
     s = {"exemption_status": "open", "equipment_tax_pct_now": 0.0, "equipment_tax_pct_lapsed": 10.0,
-         "benefit_ends": None, "refresh_taxed": "no", "repeal_pressure": "low"}
+         "benefit_ends": None, "refresh_taxed": "no", "repeal_pressure": "low",
+         "property_full": 0.0, "relief_share": 0.0, "relief_years": 0.0}
     return pd.Series({**s, **over})
 
 
@@ -101,3 +102,11 @@ def test_delay_costs_more_when_compute_is_worth_more():
 def test_real_finance_table_passes():
     p = check_params(pd.read_csv(REF / "finance_params.csv"), FINANCE)
     assert p["discount_rate"] == 0.08 and p["compute_value_musd_per_mw_yr"] == 13.3
+
+
+def test_property_relief_runs_out():
+    plain, _ = cash_flow(COST, site(), 36, P)
+    cost, _ = cash_flow(COST, site(property_full=12.0, relief_share=0.75, relief_years=10.0), 36, P)
+    extra = cost - plain
+    assert extra[36:156] == pytest.approx(np.full(120, 0.25))   # a quarter of $1M a month for ten years
+    assert extra[156:276] == pytest.approx(np.full(120, 1.0))   # then the full bill
