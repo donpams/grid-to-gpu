@@ -2,7 +2,7 @@
 
 **Question:** Where in the US should a hyperscaler build its next AI training campus, and how confident can we be in that answer?
 
-**Status:** Week 1 complete (2026-12-27): power price, time-to-power, hazards, water, tax, land and fiber all have loaders. Week 2 (scorecard) in progress.
+**Status:** Weeks 1-3 complete (2026-12-27): data loaders, screening scorecard and cost model. Next: Week 4, the 20-year cash flow with discounting and the cost of delay.
 
 ## Ground rules
 - Public data only. No employer content.

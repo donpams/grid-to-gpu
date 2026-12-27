@@ -1,0 +1,21 @@
+region,area_cost_factor,location_used,tt_usd_per_watt,sources,checked_on
+Northern Virginia,1.04,Fort Belvoir,11.8,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download https://physicalailab.io/en/data-center-construction-cost-per-mw-by-market/,2026-12-27
+Columbus / New Albany,0.93,Ohio average,11.71,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download https://physicalailab.io/en/data-center-construction-cost-per-mw-by-market/,2026-12-27
+Atlanta,0.89,Atlanta,10.91,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download https://physicalailab.io/en/data-center-construction-cost-per-mw-by-market/,2026-12-27
+Dallas-Fort Worth,0.84,Fort Worth,10.51,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download https://physicalailab.io/en/data-center-construction-cost-per-mw-by-market/,2026-12-27
+Abilene,0.86,Dyess AFB (Abilene),,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download,2026-12-27
+Phoenix,0.99,Phoenix,11.05,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download https://physicalailab.io/en/data-center-construction-cost-per-mw-by-market/,2026-12-27
+Reno,1.2,Fallon,,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download,2026-12-27
+Eagle Mountain,1.08,Salt Lake City,,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download,2026-12-27
+Council Bluffs / Des Moines,0.97,Omaha,,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download,2026-12-27
+Omaha,0.97,Omaha,,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download,2026-12-27
+Quincy,1.11,Yakima Firing Range,,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download,2026-12-27
+Hillsboro,1.19,Portland,13.22,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download https://physicalailab.io/en/data-center-construction-cost-per-mw-by-market/,2026-12-27
+Chicago suburbs,1.21,Great Lakes,13.28,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download https://physicalailab.io/en/data-center-construction-cost-per-mw-by-market/,2026-12-27
+Memphis,0.89,Memphis,,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download,2026-12-27
+Cheyenne,1.04,Cheyenne,,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download,2026-12-27
+Ellendale,1.14,North Dakota average,,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download,2026-12-27
+Richland Parish,0.85,Louisiana average,,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download,2026-12-27
+Mount Pleasant,1.1,Milwaukee,,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download,2026-12-27
+Western Pennsylvania,1.09,Pennsylvania average,,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download,2026-12-27
+Albuquerque area,0.89,Albuquerque,,https://usace.contentdm.oclc.org/digital/api/collection/p16021coll8/id/4932/download,2026-12-27
