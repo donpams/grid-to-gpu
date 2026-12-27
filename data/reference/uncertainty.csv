@@ -11,3 +11,7 @@ p_paused_reopens,0.35,assumption,Chance a paused program is open again in time,2
 p_deal_precedent,0.75,assumption,Chance of getting a negotiated deal like one already given locally,2026-12-27
 p_deal_statutory,0.95,assumption,Chance a reduction written into law is still there,2026-12-27
 p_deal_possible,0.4,assumption,Chance of a deal that is offered but that no local data center is known to have,2026-12-27
+p_deal_threatened,0.3,assumption,Chance of a negotiated deal where the incoming governor or legislature has moved against them (New Mexico),2026-12-27
+p_invited,0.8,assumption,Chance of being invited into Louisiana's sales tax exemption,2026-12-27
+p_pause_pledged,0.6,assumption,Chance a pledged pause on new data centers happens and holds up the project,2026-12-27
+p_pause_in_force,0.8,assumption,Chance a pause already in force holds up the project (Texas),2026-12-27

@@ -82,12 +82,12 @@ def test_random_weight_shares_add_up(t):
 def test_what_ifs_hit_only_the_shaky_region(t):
     def fourth(df, key, name):
         return pd.concat([df, df[df[key] == ("BB" if key == "state" else "B")].assign(**{key: name})])
+    t["site"].loc[0, "equipment_tax_pct_now"] = 7   # A's deal is not counted in the base case
     t4 = {k: fourth(v, "state", "DD") if "state" in v else fourth(v, "region", "D") for k, v in t.items()}
     c = what_ifs(t4, {**REG, "D": "DD"}).set_index("case")
+    score = lambda case: int(c.loc[case].str.extract(r"A \((\d+)\)")[0].dropna().iloc[0])
     assert len(c) == 4
-    assert c.loc["base case", "no1"].startswith("A")
-    # A is both the thin-data region and the negotiated deal, so losing both costs it first place
-    assert not c.loc["both", "no1"].startswith("A")
+    assert score("New Mexico still grants its tax deal") > score("base case")
 
 
 def test_missing_input_fails(t):

@@ -8,7 +8,9 @@ Output: data/processed/site_factors.csv, one row per region
 
 How to read it
 - equipment_tax_pct_now: sales tax a NEW project would pay on servers today. A paused program counts
-  as full tax: we don't assume a pause will lift. A "negotiated" one (New Mexico) counts as granted.
+  as full tax: we don't assume a pause will lift. So does New Mexico's "negotiated" deal, because the
+  incoming governor has pledged to stop new projects.
+- pause: whether a statewide pause on new data centers is pledged by an incoming governor or in force.
 - refresh_taxed: "yes" where only the first set of servers is exempt (Washington).
 - equipment_tax_pct_lapsed: the full combined rate, for scenarios where the exemption is repealed.
 - Combined rates use each state's AVERAGE local rate, not the exact rate at the site. Apart from
@@ -33,7 +35,7 @@ LAND_PATH = Path("data/reference/region_land_fiber.csv")
 OUT_PATH = Path("data/processed/site_factors.csv")
 
 FULL_TAX = {"paused", "closed"}
-STATUSES = FULL_TAX | {"open", "negotiated", "no_sales_tax"}
+STATUSES = FULL_TAX | {"open", "invitation", "negotiated", "no_sales_tax"}
 SITE_ACRES = 1000  # assumption: room to grow to 1 GW
 
 
@@ -65,6 +67,7 @@ def check_tax(tax: pd.DataFrame, states: list[str] = STATES) -> None:
     need((tax.loc[full, "equipment_tax_pct_now"] == tax.loc[full, "sales_tax_pct"]).all(),
          "a paused or closed program must carry the full rate")
     need(tax["refresh_taxed"].isin(["yes", "no"]).all(), "refresh_taxed must be yes or no")
+    need(tax["pause"].isin(["none", "pledged", "in force"]).all(), "unknown pause")
     need(tax["repeal_pressure"].isin(["high", "low"]).all(), "repeal_pressure must be high or low")
 
 
@@ -85,7 +88,7 @@ def build(tax: pd.DataFrame, land: pd.DataFrame) -> pd.DataFrame:
     for end in ("low", "high"):
         df[f"land_{end}_musd"] = df[f"land_{end}_usd_per_acre"] * SITE_ACRES / 1e6
     cols = ["region", "state", "exemption_status", "equipment_tax_pct_now", "equipment_tax_pct_lapsed",
-            "apply_by", "benefit_ends", "refresh_taxed", "repeal_pressure", "land_low_musd", "land_high_musd",
+            "apply_by", "benefit_ends", "refresh_taxed", "repeal_pressure", "pause", "land_low_musd", "land_high_musd",
             "land_basis", "fiber_screen"]
     return df[cols].sort_values(["equipment_tax_pct_now", "region"]).reset_index(drop=True)
 

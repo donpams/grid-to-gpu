@@ -135,13 +135,13 @@ def what_ifs(t: dict[str, pd.DataFrame], regions: dict[str, str] = REGIONS) -> p
     slow = base.copy()
     slow.loc[thin, "time_to_power"] = slow.loc[thin, "time_to_power"].clip(lower=typical)
     taxed = base.copy()
-    taxed.loc[deal, "server_tax"] = site.loc[deal, "equipment_tax_pct_lapsed"]
+    taxed.loc[deal, "server_tax"] = 0.0
     both = slow.copy()
     both.loc[deal, "server_tax"] = taxed.loc[deal, "server_tax"]
 
     cases = {"base case": base,
              f"thin-data regions wait {typical:.0f} months, like the well-measured ones": slow,
-             "negotiated tax deal is not granted": taxed, "both": both}
+             "New Mexico still grants its tax deal": taxed, "both": both}
     rows = []
     for name, f in cases.items():
         s = total(to_points(f)).sort_values(ascending=False)

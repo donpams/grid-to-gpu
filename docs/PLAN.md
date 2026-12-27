@@ -2,7 +2,7 @@
 
 **Question:** Where in the US should a hyperscaler build its next AI training campus, and how confident can we be in that answer?
 
-**Status:** Weeks 1-5 complete (2026-12-27): data loaders, scorecard, cost model, cash flow and Monte Carlo. Next: Week 6, the recommendation.
+**Status:** Weeks 1-6 complete (2026-12-27). The recommendation is in [RECOMMENDATION.md](RECOMMENDATION.md). Next: Week 7, the deck, memo and README.
 
 ## Ground rules
 - Public data only. No employer content.
@@ -90,3 +90,6 @@ The soft spot above now has a public source: prices paid for AI capacity on five
 
 ## Property tax (added 2026-12-27)
 Added before the Monte Carlo because it is the largest cost gap between sites. The base case counts a reduction only if state law guarantees it or a data center in that county already has one. Memphis and Dallas therefore pay full tax in the base case.
+
+## Policy update (2026-12-27)
+A check before writing the recommendation found that New Mexico's incoming governor has pledged a day-one pause on large data centers, and that 2027 bills target the bonds behind its tax breaks. The base case stopped counting that deal, and the lead moved from Albuquerque to Richland Parish. The same check made Louisiana's exemption invitation-only, raised Iowa's repeal risk and added possible statewide pauses to the Monte Carlo.

@@ -138,6 +138,9 @@ def scenarios(c: pd.DataFrame, site: pd.DataFrame, wait: pd.Series, thin: pd.Ser
     deal = no_deal["exemption_status"] == "negotiated"
     no_deal.loc[deal, "equipment_tax_pct_now"] = no_deal.loc[deal, "equipment_tax_pct_lapsed"]
     no_deal["relief_share"] = no_deal["relief_share"].where(no_deal["relief_basis"] == "statutory", 0.0)
+    keeps = site.copy()
+    keeps.loc[deal, "equipment_tax_pct_now"] = 0.0
+    keeps["relief_share"] = keeps["relief_share"].where(keeps["relief_basis"] != "threatened", keeps["relief_offered"])
     granted = site.copy()
     granted["relief_share"] = granted["relief_share"].where(granted["relief_basis"] != "possible", granted["relief_offered"])
     v, d = "compute_value_musd_per_mw_yr", "discount_rate"
@@ -150,6 +153,7 @@ def scenarios(c: pd.DataFrame, site: pd.DataFrame, wait: pd.Series, thin: pd.Ser
         "states under pressure repeal": (site, wait, p, "repeals pass"),
         "paused programs reopen": (site, wait, p, "pauses lift"),
         "negotiated deals fall through everywhere": (no_deal, wait, p, "as written"),
+        "New Mexico still grants its deal": (keeps, wait, p, "as written"),
         "Memphis and Dallas also get property deals": (granted, wait, p, "as written"),
         f"thin-data regions wait {typical:.0f} months": (site, slow, p, "as written"),
         "no deals and longer waits": (no_deal, slow, p, "as written"),

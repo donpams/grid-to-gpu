@@ -96,7 +96,7 @@ def property_tax(pt: pd.DataFrame, p: dict[str, float], regions: dict[str, str] 
         raise CostInputError("property tax row without a source")
     if not (pt["full_tax_musd_per_100mw"].between(1, 100) & pt["relief_share"].between(0, 1)).all():
         raise CostInputError("property tax or relief share out of range")
-    if not pt["relief_basis"].isin(COUNTED | {"possible", "none"}).all() or not pt["equipment_taxed"].isin(["yes", "no"]).all():
+    if not pt["relief_basis"].isin(COUNTED | {"possible", "threatened", "none"}).all() or not pt["equipment_taxed"].isin(["yes", "no"]).all():
         raise CostInputError("unknown relief_basis or equipment_taxed")
     d = pt.set_index("region")
     fac, it = p["facility_musd_per_mw"], p["it_musd_per_mw"]

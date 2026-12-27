@@ -97,7 +97,8 @@ def test_property_tax_scales_and_counts_only_proven_relief(real):
     # Ohio taxes buildings only, so it scales with facility cost: 10.2 x 3 x 11.4/11
     assert full.loc["Columbus / New Albany", "property_full"] == pytest.approx(10.2 * 3 * 11.4 / 11)
     assert full.loc["Memphis", "relief_share"] == 0            # offered, but no data center has got it
-    assert full.loc["Albuquerque area", "relief_share"] == 1
+    assert full.loc["Albuquerque area", "relief_share"] == 0   # deal is under political threat
+    assert full.loc["Richland Parish", "relief_share"] == 0.7
     # the source's own costs must give back the source's own bill
     same = property_tax(pt, {**p, "facility_musd_per_mw": 11, "it_musd_per_mw": 30, "it_load_mw": 100})
     assert same["property_full"].to_dict() == pytest.approx(pt.set_index("region")["full_tax_musd_per_100mw"].to_dict())

@@ -8,6 +8,7 @@ What varies
   PUE, national power price. These move every site, so they matter less to the ranking.
 - For each state: typical wait (wider where data is thin), power price, sales tax rules.
 - For each site: its own project's wait, construction cost, land, property tax and whether its deal comes through.
+- Policy: a pledged or active statewide pause may add up to 18 months, the length drafted in New Mexico.
   New Mexico's sales and property tax breaks come from one bond deal, so they stand or fall together.
 
 Ranges come from cost_params.csv, finance_params.csv and uncertainty.csv. The first five spreads in
@@ -31,6 +32,7 @@ from grid_to_gpu.regions import ANCHORS
 from grid_to_gpu.scorecard import DATA, factors, load
 
 DRAWS, SEED = 20_000, 11
+MAX_PAUSE = 18  # months
 LIVES, LIFE_ODDS = np.array([3, 4, 5, 6, 7]), np.array([1, 2, 3, 2, 1]) / 9
 KINDS = {"measured", "assumption"}
 
@@ -92,6 +94,7 @@ def simulate(inputs: dict, u: dict[str, float], draws: int = DRAWS, seed: int = 
          "national power price": spread(u["price_national_sd"]), "build time": np.round(tri("construction_months")),
          "waterless cooling cost": tri("waterless_cooling_premium"), "waterless energy penalty": tri("waterless_pue_penalty")}
 
+    pause_odds = {"none": 0.0, "pledged": u["p_pause_pledged"], "in force": u["p_pause_in_force"]}
     state = {}
     for s in sorted(set(site["state"])):
         row = site[site["state"] == s].iloc[0]
@@ -99,14 +102,16 @@ def simulate(inputs: dict, u: dict[str, float], draws: int = DRAWS, seed: int = 
         thin = np.sqrt(1 - evidence[site.index[site["state"] == s][0]])
         state[s] = {"wait": spread(u["wait_state_sd"] * thin), "price": spread(u["price_state_sd"]),
                     "repeal": rng.random(draws) < u["p_repeal_high_pressure" if high else "p_repeal_low_pressure"],
-                    "reopens": rng.random(draws) < u["p_paused_reopens"]}
+                    "reopens": rng.random(draws) < u["p_paused_reopens"],
+                    "invited": rng.random(draws) < u["p_invited"],
+                    "pause": rng.uniform(0, MAX_PAUSE, draws) * (rng.random(draws) < pause_odds[row["pause"]])}
 
-    odds = {"precedent": u["p_deal_precedent"], "possible": u["p_deal_possible"],
+    odds = {"precedent": u["p_deal_precedent"], "possible": u["p_deal_possible"], "threatened": u["p_deal_threatened"],
             "statutory": u["p_deal_statutory"], "none": 0.0}
     mw, out, drawn = p["it_load_mw"], {}, dict(g)
     for region in site.index:
         q, st = site.loc[region], state[site.loc[region, "state"]]
-        wait = f.loc[region, "time_to_power"] * st["wait"] * spread(u["wait_project_sd"])
+        wait = f.loc[region, "time_to_power"] * st["wait"] * spread(u["wait_project_sd"]) + st["pause"]
         build = spread(u["construction_sd"])
         land = rng.uniform(q["land_low_musd"], q["land_high_musd"], draws)
         ptax = spread(u["property_tax_sd"])
@@ -115,9 +120,11 @@ def simulate(inputs: dict, u: dict[str, float], draws: int = DRAWS, seed: int = 
         now, full = q["equipment_tax_pct_now"], q["equipment_tax_pct_lapsed"]
         status = q["exemption_status"]
         if status == "negotiated":
-            tax_now = np.where(deal, now, full)
+            tax_now = np.where(deal, 0.0, full)
         elif status == "paused":
             tax_now = np.where(st["reopens"], 0.0, full)
+        elif status == "invitation":
+            tax_now = np.where(st["repeal"] | ~st["invited"], full, now)
         else:
             tax_now = np.where(st["repeal"], full, now)
 
@@ -138,7 +145,7 @@ def simulate(inputs: dict, u: dict[str, float], draws: int = DRAWS, seed: int = 
         })
         drawn |= {f"{region}: wait for power": wait, f"{region}: power price": price, f"{region}: construction": build,
                   f"{region}: land": land, f"{region}: property tax level": ptax, f"{region}: tax deal": deal * 1.0,
-                  f"{region}: sales tax rate": tax_now}
+                  f"{region}: sales tax rate": tax_now, f"{region}: statewide pause": st["pause"]}
     return pd.DataFrame(out), drawn
 
 
@@ -205,9 +212,10 @@ def main() -> None:
     print(f"\nWhat decides {a} against {b}: swing in the lead, $M\n")
     print(d.head(8).round({"correlation": 2, "swing": 0}).to_string(index=False))
 
-    deals = ("p_deal_precedent", "p_deal_possible")
+    deals = ("p_deal_precedent", "p_deal_possible", "p_deal_threatened")
     views = {"our odds": u, "every negotiated deal granted": {**u, **dict.fromkeys(deals, 1.0)},
              "no negotiated deals": {**u, **dict.fromkeys(deals, 0.0)},
+             "no statewide pauses": {**u, "p_pause_pledged": 0.0, "p_pause_in_force": 0.0},
              "every site's wait known exactly": {**u, "wait_project_sd": 0.0, "wait_state_sd": 0.0}}
     rows = []
     for name, v in views.items():
