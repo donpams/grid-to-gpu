@@ -1,0 +1,5 @@
+name,base,low,high,unit,kind,note,sources,checked_on
+discount_rate,0.08,0.06,0.1,"per year, after inflation",decision,Agreed 2026-12-27,,2026-12-27
+compute_value_musd_per_mw_yr,13.3,9.7,22.0,$M per MW of IT per year,sourced,"What buyers pay for running AI capacity on five-year contracts. Low: Microsoft-IREN, 2025 ($9.7B, 200 MW). Base: OpenAI-Oracle ($300B, 4.5 GW). High: IREN, Nov 2026",https://www.regardsofwallstreet.com/data/ai-deals https://fourweekmba.com/ai-short-gpu-deals-pay-40m-per-mw-1-8x-five-year-contracts/,2026-12-27
+construction_months,31,24,36,months,sourced,Median time to reach 100 MW across 65 sites (Epoch AI). Range is our assumption,https://epoch.ai/topics/data-centers,2026-12-27
+operating_years,20,20,20,years,decision,Locked in docs/PLAN.md,,2026-12-27

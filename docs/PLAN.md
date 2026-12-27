@@ -2,7 +2,7 @@
 
 **Question:** Where in the US should a hyperscaler build its next AI training campus, and how confident can we be in that answer?
 
-**Status:** Weeks 1-3 complete (2026-12-27): data loaders, screening scorecard and cost model. Next: Week 4, the 20-year cash flow with discounting and the cost of delay.
+**Status:** Weeks 1-4 complete (2026-12-27): data loaders, screening scorecard, cost model and 20-year cash flow. Next: Week 5, Monte Carlo.
 
 ## Ground rules
 - Public data only. No employer content.
@@ -84,3 +84,6 @@ The input data had been seen by then, but no combined score had.
 - **No double counting:** a state that has already lost its tax break is penalized under "tax on servers" only. It has nothing left to lose.
 - **Screens are flags in Week 2, not removals:** the fiber and 6-year power evidence is indirect, so a region that fails is marked and stays visible.
 - **Robustness checks:** move each weight alone until the winner changes; draw random weightings; rescore using ranks instead of gaps.
+
+## Value of speed (resolved 2026-12-27)
+The soft spot above now has a public source: prices paid for AI capacity on five-year contracts, in $M per MW-year. Low 9.7 (Microsoft-IREN, 2025), base 13.3 (OpenAI-Oracle), high 22 (IREN, Nov 2026). A month of delay costs the discounted profit lost, not the full revenue. The discount rate is 8% after inflation, tested at 6% and 10%.

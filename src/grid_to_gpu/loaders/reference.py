@@ -9,6 +9,7 @@ Output: data/processed/site_factors.csv, one row per region
 How to read it
 - equipment_tax_pct_now: sales tax a NEW project would pay on servers today. A paused program counts
   as full tax: we don't assume a pause will lift. A "negotiated" one (New Mexico) counts as granted.
+- refresh_taxed: "yes" where only the first set of servers is exempt (Washington).
 - equipment_tax_pct_lapsed: the full combined rate, for scenarios where the exemption is repealed.
 - Combined rates use each state's AVERAGE local rate, not the exact rate at the site. Apart from
   Texas and Nevada, open exemptions are assumed to cover local tax as well.
@@ -63,6 +64,7 @@ def check_tax(tax: pd.DataFrame, states: list[str] = STATES) -> None:
     full = tax["exemption_status"].isin(FULL_TAX)
     need((tax.loc[full, "equipment_tax_pct_now"] == tax.loc[full, "sales_tax_pct"]).all(),
          "a paused or closed program must carry the full rate")
+    need(tax["refresh_taxed"].isin(["yes", "no"]).all(), "refresh_taxed must be yes or no")
     need(tax["repeal_pressure"].isin(["high", "low"]).all(), "repeal_pressure must be high or low")
 
 
@@ -83,7 +85,7 @@ def build(tax: pd.DataFrame, land: pd.DataFrame) -> pd.DataFrame:
     for end in ("low", "high"):
         df[f"land_{end}_musd"] = df[f"land_{end}_usd_per_acre"] * SITE_ACRES / 1e6
     cols = ["region", "state", "exemption_status", "equipment_tax_pct_now", "equipment_tax_pct_lapsed",
-            "apply_by", "benefit_ends", "repeal_pressure", "land_low_musd", "land_high_musd",
+            "apply_by", "benefit_ends", "refresh_taxed", "repeal_pressure", "land_low_musd", "land_high_musd",
             "land_basis", "fiber_screen"]
     return df[cols].sort_values(["equipment_tax_pct_now", "region"]).reset_index(drop=True)
 
@@ -93,7 +95,7 @@ def main() -> pd.DataFrame:
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(OUT_PATH, index=False)
     print(f"Tax on new servers today, land for {SITE_ACRES} acres ($M), and the fiber screen:\n")
-    print(df.drop(columns=["apply_by", "benefit_ends"]).round(2).to_string(index=False))
+    print(df.drop(columns=["apply_by", "benefit_ends", "refresh_taxed"]).round(2).to_string(index=False))
     return df
 
 

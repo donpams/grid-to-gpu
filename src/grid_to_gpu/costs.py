@@ -49,9 +49,9 @@ class CostInputError(ValueError):
     """A cost input is missing, unsourced or out of range."""
 
 
-def check_params(p: pd.DataFrame) -> dict[str, float]:
-    if set(p["name"]) != NEEDED or p["name"].duplicated().any():
-        raise CostInputError(f"parameters missing, extra or repeated: {sorted(set(p['name']) ^ NEEDED)}")
+def check_params(p: pd.DataFrame, needed: set[str] = NEEDED) -> dict[str, float]:
+    if set(p["name"]) != needed or p["name"].duplicated().any():
+        raise CostInputError(f"parameters missing, extra or repeated: {sorted(set(p['name']) ^ needed)}")
     bad = p.loc[~((p["low"] <= p["base"]) & (p["base"] <= p["high"]) & (p["low"] >= 0)), "name"].tolist()
     if bad:
         raise CostInputError(f"low <= base <= high fails for {bad}")
