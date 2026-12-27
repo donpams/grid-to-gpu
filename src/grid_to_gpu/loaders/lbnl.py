@@ -15,8 +15,9 @@ Why partial pooling
 - Some states have hundreds of completed projects, some have one or none. A raw state median
   trusts one project as much as hundreds.
 - Each state's estimate is a blend of its own median and its grid region's median, weighted
-  by evidence: w = n / (n + K). K is fixed here before results were looked at; Week 5 tests
-  whether changing it changes the ranking.
+  by evidence: w = n / (n + K). K was chosen after seeing the raw state medians but before
+  any pooled estimate, and the 20 MW size filter was added after a first pooled run showed
+  tiny projects skewing the West. Week 5 tests whether either choice changes the ranking.
 """
 
 from __future__ import annotations
