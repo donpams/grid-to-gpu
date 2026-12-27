@@ -89,3 +89,16 @@ def test_params_request_every_state_as_a_list():
 def test_region_list_matches_plan():
     assert len(REGIONS) == 20
     assert len(STATES) == 19  # Texas hosts two regions
+
+
+def test_anchor_fips_are_five_digits_and_match_their_state():
+    from grid_to_gpu.regions import ANCHORS
+
+    # first two digits of a county FIPS are the state's code
+    state_fips = {"VA": "51", "OH": "39", "GA": "13", "TX": "48", "AZ": "04", "NV": "32", "UT": "49",
+                  "IA": "19", "NE": "31", "WA": "53", "OR": "41", "IL": "17", "TN": "47", "WY": "56",
+                  "ND": "38", "LA": "22", "WI": "55", "PA": "42", "NM": "35"}
+    for name, a in ANCHORS.items():
+        assert len(a.fips) == 5 and a.fips.isdigit(), name
+        assert a.fips[:2] == state_fips[a.state], name
+    assert len({a.fips for a in ANCHORS.values()}) == 20  # no two regions share a county
