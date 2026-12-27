@@ -2,7 +2,7 @@
 
 **Question:** Where in the US should a hyperscaler build its next AI training campus, and how confident can we be in that answer?
 
-**Status:** Week 0 in progress. Framing decisions are locked (2026-11-08, defaults accepted). Next: issue tree (ISSUE_TREE.md) and repo setup.
+**Status:** Week 1 complete (2026-12-27): power price, time-to-power, hazards, water, tax, land and fiber all have loaders. Week 2 (scorecard) in progress.
 
 ## Ground rules
 - Public data only. No employer content.
@@ -66,3 +66,21 @@ Northern Virginia (Loudoun/Prince William) · Columbus/New Albany OH · Atlanta 
 4. **Centerpiece:** deck + financial model. The interactive page is optional, in Week 8.
 
 **Known soft spot:** the value-of-speed input ($ lost per MW per month of delay) has no good public source. It will be a scenario input with a stated low/base/high range, never a single hidden number. The deck must show whether the ranking survives across that range.
+
+## Scorecard rules (locked 2026-12-27, before any ranking was computed)
+The input data had been seen by then, but no combined score had.
+
+| Factor | Measure (lower is better) | Weight |
+|---|---|---|
+| Power price | 2025 state industrial price, $/MWh | 30% |
+| Time-to-power | Estimated months from request to operation | 30% |
+| Tax on servers | Rate a new project pays today | 15% |
+| Water stress | Worse of the current and 2050 scores | 10% |
+| Natural hazards | Building loss rate excluding inland flooding | 5% |
+| Land cost | Midpoint of the low and high estimates | 5% |
+| Risk of losing the tax break | Percentage points of tax that would be added, if there is high repeal pressure; otherwise 0 | 5% |
+
+- **Scoring:** each factor runs from 100 (best of the 20) to 0 (worst), in proportion to the gap. The total is the weighted average.
+- **No double counting:** a state that has already lost its tax break is penalized under "tax on servers" only. It has nothing left to lose.
+- **Screens are flags in Week 2, not removals:** the fiber and 6-year power evidence is indirect, so a region that fails is marked and stays visible.
+- **Robustness checks:** move each weight alone until the winner changes; draw random weightings; rescore using ranks instead of gaps.
