@@ -116,6 +116,8 @@ def build(a: dict) -> Deck:
     pilot = a["slack_no_pilot"] - a["backup_wait"]
     mw = f"{p['it_load_mw']:.0f} MW"
     d = Deck()
+    d.p.core_properties.title, d.p.core_properties.author = "Grid to GPU", "Godwin Pammichukwu Emefiele"
+    d.p.core_properties.last_modified_by = d.p.core_properties.comments = ""
 
     # 1 cover
     d.slide(None, "Open with the question, not the method: a hyperscaler needs a new campus, power is the bottleneck, and the choice of region moves billions.")
@@ -216,7 +218,7 @@ def build(a: dict) -> Deck:
 
     # 8 policy
     d.slide("A final policy check took New Mexico's tax deal out of the plan, and Albuquerque out of the lead",
-            "The best interview story. Albuquerque led until a check of the November 2026 election results. The model had rated New Mexico low risk without evidence. The pause is still a pledge, so recheck after January 1.",
+            "Albuquerque led until a check of the November 2026 election results. The model had rated New Mexico low risk without evidence. The pause is still a pledge, so recheck after January 1.",
             "Santa Fe New Mexican; Alston & Bird, December 2026; Grid to GPU cash flow model")
     for x, head, big, sub, c in ((.7, "If New Mexico grants the deal", f"+{b(nm_gap)}", "Albuquerque ahead of Richland Parish", BACK_C),
                                  (4.8, "If it does not (base case)", f"\u2212{b(gap['Albuquerque area'])}", "Albuquerque behind Richland Parish", LEAD_C)):

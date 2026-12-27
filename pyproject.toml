@@ -1,7 +1,7 @@
 [project]
 name = "grid-to-gpu"
 version = "0.1.0"
-description = "Add your description here"
+description = "Where should a hyperscaler build its next AI training campus, and how confident can we be?"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
