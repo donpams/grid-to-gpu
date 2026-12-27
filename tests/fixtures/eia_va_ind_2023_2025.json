@@ -1,0 +1,12 @@
+{
+  "response": {
+    "total": "3",
+    "dateFormat": "YYYY",
+    "frequency": "annual",
+    "data": [
+      {"period": "2023", "stateid": "VA", "stateDescription": "Virginia", "sectorid": "IND", "sectorName": "industrial", "price": "8.92", "price-units": "cents per kilowatt-hour"},
+      {"period": "2024", "stateid": "VA", "stateDescription": "Virginia", "sectorid": "IND", "sectorName": "industrial", "price": "8.99", "price-units": "cents per kilowatt-hour"},
+      {"period": "2025", "stateid": "VA", "stateDescription": "Virginia", "sectorid": "IND", "sectorName": "industrial", "price": "9.49", "price-units": "cents per kilowatt-hour"}
+    ]
+  }
+}
