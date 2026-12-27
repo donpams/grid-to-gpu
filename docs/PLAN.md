@@ -2,7 +2,7 @@
 
 **Question:** Where in the US should a hyperscaler build its next AI training campus, and how confident can we be in that answer?
 
-**Status:** Weeks 1-6 complete (2026-12-27). The recommendation is in [RECOMMENDATION.md](RECOMMENDATION.md). Next: Week 7, the deck, memo and README.
+**Status:** Weeks 1-6 complete (2026-12-27). The recommendation is in [RECOMMENDATION.md](RECOMMENDATION.md). Week 7: the deck and [memo](INVESTMENT_MEMO.md) are done. Next: the README.
 
 ## Ground rules
 - Public data only. No employer content.
